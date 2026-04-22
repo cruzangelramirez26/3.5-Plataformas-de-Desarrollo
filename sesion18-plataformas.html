@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sesión 18 — Plataformas de Desarrollo · EGEL Plus</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6f9;--card:#fff;--card2:#f0f2f6;--border:#dde1ea;
+  --text:#374151;--text2:#6b7280;--white:#111827;
+  --green:#16a34a;--green2:#15803d;--greenBg:rgba(22,163,74,.08);
+  --red:#dc2626;--red2:#b91c1c;--redBg:rgba(220,38,38,.08);
+  --blue:#2563eb;--blueBg:rgba(37,99,235,.08);
+  --amber:#d97706;--amberBg:rgba(217,119,6,.1);
+  --purple:#7c3aed;--purpleBg:rgba(124,58,237,.08);
+  --teal:#0d9488;--tealBg:rgba(13,148,136,.08);
+  --orange:#ea580c;--orangeBg:rgba(234,88,12,.08);
+  --pink:#db2777;--pinkBg:rgba(219,39,119,.08);
+  --nav-bg:rgba(244,246,249,.97);
+  --opt-hover:#f8fffe;--scrollbar:#c9d0dc;--track:#e5e7eb;
+  --row-hover:rgba(0,0,0,.02);
+}
+body.dark{
+  --bg:#0a0c10;--card:#12151e;--card2:#181c28;--border:#1e2436;
+  --text:#c8cdd8;--text2:#7c8494;--white:#e8ecf4;
+  --green:#22c55e;--green2:#15803d;--greenBg:rgba(34,197,94,.08);
+  --red:#ef4444;--red2:#b91c1c;--redBg:rgba(239,68,68,.08);
+  --blue:#3b82f6;--blueBg:rgba(59,130,246,.08);
+  --amber:#f59e0b;--amberBg:rgba(245,158,11,.08);
+  --purple:#a78bfa;--purpleBg:rgba(167,139,250,.08);
+  --teal:#14b8a6;--tealBg:rgba(20,184,166,.08);
+  --orange:#f97316;--orangeBg:rgba(249,115,22,.08);
+  --pink:#ec4899;--pinkBg:rgba(236,72,153,.08);
+  --nav-bg:rgba(10,12,16,.95);
+  --opt-hover:#1a1f30;--scrollbar:#2a3040;--track:#1a1f2e;
+  --row-hover:rgba(255,255,255,.015);
+}
+body.dark .hdr{background:linear-gradient(135deg,#111422,#141e2e 50%,#121a2a);}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;min-height:100vh}
+::selection{background:var(--teal);color:#fff}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:3px}
+.topnav{background:var(--nav-bg);border-bottom:1px solid var(--border);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-brand{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+.nav-tabs{display:flex;gap:4px}
+.ntab{padding:7px 14px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s}
+.ntab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ntab:hover:not(.active){background:var(--card2);border-color:var(--border);color:var(--white)}
+.shell{max-width:920px;margin:0 auto;padding:20px 14px 80px}
+.hdr{background:linear-gradient(135deg,#e8f4f2,#dff0f8 50%,#e4eeff);border:1px solid var(--border);transition:background .3s;border-radius:16px;padding:26px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(13,148,136,.07),transparent 70%);pointer-events:none}
+.hdr .tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;color:var(--text2);margin-bottom:6px;text-transform:uppercase}
+.hdr h1{font-size:20px;font-weight:700;color:var(--white);margin-bottom:4px}
+.hdr p{font-size:12.5px;color:var(--text2)}
+.hidden{display:none!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page{animation:fadeUp .3s ease both}
+.btn{padding:10px 20px;border-radius:9px;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:#0f766e}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text2)}.btn-ghost:hover{border-color:var(--teal);color:var(--white)}
+.node{border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-bottom:8px}
+.node-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none;transition:background .2s}
+.node-head:hover{background:var(--row-hover)}
+.node-icon{font-size:18px;min-width:28px;text-align:center}
+.node-title{font-size:15px;font-weight:700;color:var(--white)}
+.node-sub{font-size:11px;color:var(--text2);margin-top:2px}
+.node-arrow{font-size:11px;color:var(--text2);margin-left:auto;transition:transform .25s}
+.node.open .node-arrow{transform:rotate(90deg)}
+.node-body{display:none;padding:0 18px 16px}
+.node.open .node-body{display:block;animation:fadeUp .2s ease both}
+.node.web .node-head{background:rgba(37,99,235,.05)}.node.web{border-color:rgba(37,99,235,.25)}.node.web .node-title{color:#1d4ed8}
+.node.desk .node-head{background:rgba(124,58,237,.05)}.node.desk{border-color:rgba(124,58,237,.25)}.node.desk .node-title{color:#6d28d9}
+.node.mob .node-head{background:rgba(13,148,136,.05)}.node.mob{border-color:rgba(13,148,136,.25)}.node.mob .node-title{color:#0f766e}
+.node.emb .node-head{background:rgba(234,88,12,.05)}.node.emb{border-color:rgba(234,88,12,.25)}.node.emb .node-title{color:#c2410c}
+.node.sel .node-head{background:rgba(219,39,119,.05)}.node.sel{border-color:rgba(219,39,119,.25)}.node.sel .node-title{color:#be185d}
+.child{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:10px 14px;margin-top:6px;cursor:pointer;overflow:hidden;transition:all .2s}
+.child:hover{border-color:var(--teal)}
+.child-head{display:flex;align-items:center;gap:8px}
+.child-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.child-name{font-size:13px;font-weight:600;color:var(--white)}
+.child-tag{font-family:'DM Mono',monospace;font-size:10px;color:var(--text2);margin-left:auto;padding-right:4px}
+.child-arrow{font-size:11px;color:var(--text2);transition:transform .2s}
+.child.open .child-arrow{transform:rotate(90deg)}
+.child-body{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text);line-height:1.75}
+.child.open .child-body{display:block}
+.child-body strong{color:var(--white)}
+.tip{background:var(--amberBg);border:1px solid rgba(217,119,6,.2);border-radius:7px;padding:9px 12px;margin-top:8px;font-size:12px}
+.tip strong{color:var(--amber)}
+.ex{background:var(--tealBg);border:1px solid rgba(13,148,136,.2);border-radius:7px;padding:9px 12px;margin-top:6px;font-size:12px}
+.ex strong{color:var(--teal)}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.vs-box{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 12px;font-size:12px}
+.vs-box h4{font-size:11px;font-weight:700;margin-bottom:4px;font-family:'DM Mono',monospace;letter-spacing:.5px}
+.d-conn{display:flex;align-items:center;gap:8px;padding:2px 22px;margin:4px 0}
+.d-conn-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.d-conn-txt{font-family:'DM Mono',monospace;font-size:10px;color:var(--text2)}
+@media(max-width:560px){.vs-grid{grid-template-columns:1fr}}
+.comp-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.ctab{padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s}
+.ctab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.ctab:hover:not(.active){border-color:var(--teal);color:var(--white)}
+.comp-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px;animation:fadeUp .3s ease both}
+.comp-wrap table{width:100%;border-collapse:collapse}
+.comp-wrap th{background:var(--card2);padding:10px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--white);border-bottom:1px solid var(--border)}
+.comp-wrap th:first-child{width:22%;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--text2)}
+.comp-wrap td{padding:9px 14px;font-size:12.5px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.6}
+.comp-wrap tr:last-child td{border-bottom:none}
+.comp-wrap td:first-child{font-weight:600;color:var(--teal);font-size:12px}
+.comp-wrap tr:hover td{background:var(--row-hover)}
+.flash-wrap{max-width:600px;margin:0 auto}
+.flash-progress{display:flex;gap:3px;margin-bottom:16px;flex-wrap:wrap}
+.fp-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:background .3s}
+.fp-dot.done{background:var(--teal)}.fp-dot.cur{background:var(--amber)}
+.flash-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;text-align:center}
+.flash-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.flash-card::after{content:'TAP para voltear';position:absolute;bottom:12px;right:16px;font-family:'DM Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:1px}
+.flash-cat{font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;border-radius:4px;margin-bottom:8px;display:inline-block}
+.flash-emoji{font-size:30px;margin-bottom:10px}
+.flash-q{font-size:15px;font-weight:600;color:var(--white);line-height:1.55}
+.flash-ans{animation:fadeUp .25s ease}
+.flash-ans .ans-title{font-size:16px;font-weight:700;color:var(--teal);margin-bottom:8px}
+.flash-ans .ans-body{font-size:12.5px;color:var(--text);line-height:1.7}
+.flash-ans .ans-key{font-family:'DM Mono',monospace;font-size:11px;color:var(--amber);margin-top:8px}
+.flash-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.flash-ctr{font-family:'DM Mono',monospace;font-size:12px;color:var(--text2)}
+.flash-filter{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.ff-btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:11.5px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.ff-btn.active{border-color:var(--teal);color:var(--teal);background:var(--tealBg)}
+.pbar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 18px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.pbar .track{flex:1;height:6px;background:var(--track);border-radius:3px;overflow:hidden}
+.pbar .fill{height:100%;background:linear-gradient(90deg,var(--teal),#2563eb);border-radius:3px;transition:width .4s ease}
+.pbar .label{font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);white-space:nowrap}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:14px;animation:fadeUp .35s ease both}
+.qnum{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--teal);margin-bottom:8px}
+.qtxt{font-size:14px;color:var(--white);font-weight:500;line-height:1.75;margin-bottom:8px;white-space:pre-line}
+.qtag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;padding:3px 8px;border-radius:5px;margin-bottom:12px;text-transform:uppercase}
+.qtag.web{background:var(--blueBg);color:#1d4ed8}
+.qtag.desk{background:var(--purpleBg);color:#6d28d9}
+.qtag.mob{background:var(--tealBg);color:#0f766e}
+.qtag.emb{background:var(--orangeBg);color:#c2410c}
+.qtag.sel{background:var(--pinkBg);color:#be185d}
+.opts{display:grid;gap:8px}
+.opt{background:var(--card2);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;font-size:13px;color:var(--text);cursor:pointer;transition:all .2s;text-align:left;font-family:'DM Sans',sans-serif;line-height:1.6;display:flex;align-items:flex-start;gap:10px}
+.opt:hover:not(.locked){border-color:var(--teal);background:var(--opt-hover)}
+.opt .letter{font-family:'DM Mono',monospace;font-weight:600;font-size:13px;color:var(--text2);min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(128,128,128,.1);flex-shrink:0;margin-top:1px}
+.opt.correct{border-color:var(--green2);background:var(--greenBg)}.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red2);background:var(--redBg)}.opt.wrong .letter{background:var(--red);color:#fff}
+.opt.locked{cursor:default;opacity:.7}.opt.correct.locked{opacity:1}.opt.dimmed{opacity:.45}
+.fb{margin-top:14px;padding:16px;border-radius:10px;animation:fadeUp .3s ease both;font-size:13px;line-height:1.75}
+.fb.ok{background:var(--greenBg);border:1px solid rgba(22,163,74,.2)}.fb.ok .fb-tag{color:var(--green)}
+.fb.no{background:var(--redBg);border:1px solid rgba(220,38,38,.2)}.fb.no .fb-tag{color:var(--red)}
+.fb-tag{font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-family:'DM Mono',monospace}
+.fb-text{color:var(--text)}
+.fb-trap{margin-top:10px;padding:10px 12px;background:var(--amberBg);border:1px solid rgba(217,119,6,.2);border-radius:8px}
+.fb-trap .trap-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--amber);font-weight:600;margin-bottom:4px}
+.fb-trap p{font-size:12px;color:var(--text);line-height:1.6}
+.nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.results{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;animation:fadeUp .4s ease both}
+.results h2{font-size:20px;color:var(--white);margin-bottom:16px}
+.score-big{font-family:'DM Mono',monospace;font-size:48px;font-weight:700;margin-bottom:4px}
+.score-ok{color:var(--green)}.score-mid{color:var(--amber)}.score-bad{color:var(--red)}
+.cat-scores{display:grid;gap:6px;margin:16px 0}
+.cat-row{display:flex;align-items:center;gap:10px;font-size:13px}
+.cat-row .cat-name{min-width:180px;color:var(--text2);font-size:12px}
+.cat-row .cat-track{flex:1;height:5px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.cat-row .cat-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.cat-row .cat-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);min-width:36px;text-align:right}
+.qdots{display:flex;gap:4px;flex-wrap:wrap;margin-top:14px}
+.qdot{width:26px;height:26px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card2);color:var(--text2);transition:all .2s}
+</style>
+</head>
+<body>
+<div class="topnav">
+  <span class="nav-brand">EGEL · Área 3 · Sesión 18</span>
+  <div style="display:flex;align-items:center;gap:6px">
+    <div class="nav-tabs">
+      <button class="ntab active" onclick="showPage('mapa')">🗺️ Mapa</button>
+      <button class="ntab" onclick="showPage('compara')">⚖️ Comparativas</button>
+      <button class="ntab" onclick="showPage('flash')">🃏 Flashcards</button>
+      <button class="ntab" onclick="showPage('quiz')">📝 Quiz</button>
+    </div>
+    <button id="theme-btn" onclick="toggleTheme()" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:15px;line-height:1;transition:all .2s" title="Cambiar tema">🌙</button>
+  </div>
+</div>
+<div class="shell">
+  <div class="hdr">
+    <div class="tag">EGEL Plus · Área 3 · Subárea 3.5</div>
+    <h1>Plataformas de Desarrollo</h1>
+    <p>Web · Escritorio · Móvil · Embebido · Selección de plataforma</p>
+  </div>
+  <div id="page-mapa" class="page"></div>
+  <div id="page-compara" class="hidden page"></div>
+  <div id="page-flash" class="hidden page"></div>
+  <div id="page-quiz" class="hidden page"></div>
+</div>
+<script>
+const MAPA=[
+  {
+    cls:'web',icon:'🌐',title:'Plataforma Web',
+    sub:'Aplicaciones que se ejecutan en el navegador o un servidor HTTP',
+    desc:'La plataforma web es la más ubicua: cualquier dispositivo con navegador puede usarla. Se divide en frontend (lo que ve el usuario) y backend (la lógica del servidor).',
+    items:[
+      {dot:'#2563eb',name:'Frontend — el lado del cliente',tag:'HTML · CSS · JS',
+       body:`El frontend es el código que ejecuta el <strong>navegador del usuario</strong>.<br><br>
+<strong>HTML:</strong> estructura del contenido (semántica).<br>
+<strong>CSS:</strong> presentación y estilos visuales.<br>
+<strong>JavaScript:</strong> comportamiento e interactividad. El único lenguaje nativo del navegador.<br><br>
+<strong>Frameworks frontend:</strong><br>
+• <strong>React (Meta):</strong> biblioteca para interfaces basadas en componentes. Virtual DOM para actualizaciones eficientes. Ecosistema enorme.<br>
+• <strong>Angular (Google):</strong> framework completo con TypeScript, inyección de dependencias, enrutamiento. Curva de aprendizaje alta.<br>
+• <strong>Vue:</strong> framework progresivo, fácil de aprender, flexible. Adopción incremental.<br><br>
+<strong>TypeScript:</strong> superconjunto de JS con tipado estático. La guía EGEL lo menciona explícitamente (O'Hanlon).
+<div class="tip"><strong>⚡ EGEL:</strong> La guía cita explícitamente Angular, React y Vue. TypeScript se evalúa como herramienta para implementación web. La pregunta típica es elegir el framework según el contexto.</div>`},
+      {dot:'#2563eb',name:'Backend — el lado del servidor',tag:'Servidor · APIs · BD',
+       body:`El backend procesa la lógica de negocio, accede a bases de datos y sirve respuestas al cliente.<br><br>
+<strong>Arquitectura cliente-servidor:</strong> el cliente (browser/app) envía peticiones HTTP; el servidor responde con datos o HTML.<br><br>
+<strong>Tecnologías backend comunes:</strong><br>
+• <strong>Node.js (JavaScript):</strong> runtime de JS en servidor. No bloqueante, ideal para APIs con muchas conexiones simultáneas.<br>
+• <strong>PHP:</strong> lenguaje interpretado diseñado para web. Ampliamente usado en CMS (WordPress, Laravel).<br>
+• <strong>Java (Spring):</strong> robusto, tipado, usado en sistemas empresariales grandes.<br>
+• <strong>Python (Django/Flask):</strong> legible, ideal para prototipos y APIs de ML.<br><br>
+<strong>REST API:</strong> arquitectura estándar para comunicación entre frontend y backend usando HTTP (GET, POST, PUT, DELETE) y JSON.
+<div class="tip"><strong>⚡ EGEL:</strong> La bibliografía compara PHP vs JS (Burets) y C++ vs JS vs PHP (Stackshare). PHP = web tradicional con estado en servidor. Node.js = JS en servidor, asíncrono. Java = empresarial, fuertemente tipado.</div>`},
+      {dot:'#2563eb',name:'Ventajas y desventajas de la plataforma web',tag:'Criterios EGEL',
+       body:`<strong>Ventajas:</strong><br>
+• Multiplataforma por naturaleza — funciona en cualquier SO con navegador.<br>
+• Despliegue centralizado — actualizar el servidor actualiza a todos los usuarios.<br>
+• Sin instalación del lado del cliente.<br>
+• Fácil distribución y acceso global.<br><br>
+<strong>Desventajas:</strong><br>
+• Requiere conexión a internet (aunque hay PWA offline).<br>
+• Acceso limitado a hardware del dispositivo (sensores, Bluetooth, hardware nativo).<br>
+• Rendimiento inferior al nativo para tareas computacionalmente intensivas.<br>
+• Dependencia del navegador — comportamiento puede variar entre Chrome, Firefox, Safari.
+<div class="ex"><strong>Caso de uso ideal:</strong> sistemas de información empresarial (ERP, CRM), tiendas en línea, redes sociales, dashboards y herramientas de colaboración.</div>`},
+    ]
+  },
+  {
+    cls:'desk',icon:'🖥️',title:'Plataforma de Escritorio',
+    sub:'Aplicaciones instaladas que se ejecutan directamente en el SO del usuario',
+    desc:'Las aplicaciones de escritorio se instalan en la máquina del usuario y tienen acceso completo al sistema operativo: filesystem, hardware, recursos del sistema.',
+    items:[
+      {dot:'#7c3aed',name:'Aplicaciones nativas de escritorio',tag:'SO específico',
+       body:`Una aplicación <strong>nativa</strong> está compilada para un SO específico y usa sus APIs directamente.<br><br>
+<strong>Windows:</strong> C++/C# con WinAPI o .NET (WPF, WinForms).<br>
+<strong>macOS:</strong> Swift/Objective-C con Cocoa/AppKit.<br>
+<strong>Linux:</strong> C/C++ con GTK o Qt.<br><br>
+<strong>Ventajas nativas:</strong> máximo rendimiento, acceso total al hardware, experiencia de usuario consistente con el SO, sin dependencia de runtime externo.<br>
+<strong>Desventajas:</strong> hay que desarrollar y mantener una versión por cada SO. Costo de desarrollo multiplica por 3.
+<div class="tip"><strong>⚡ EGEL:</strong> C++ es el lenguaje mencionado en la bibliografía (Stackshare) para aplicaciones de rendimiento crítico. Es la elección cuando el hardware o la velocidad son prioridad sobre la portabilidad.</div>`},
+      {dot:'#7c3aed',name:'Aplicaciones multiplataforma de escritorio',tag:'Una base, múltiples SO',
+       body:`Frameworks que permiten escribir el código <strong>una vez</strong> y desplegar en Windows, macOS y Linux.<br><br>
+<strong>Electron:</strong> combina Chromium + Node.js. La app es básicamente una web empaquetada. Apps conocidas: VSCode, Slack, Discord.<br>
+<strong>JavaFX / Java Swing:</strong> Java corre en la JVM disponible en todos los SO. Estándar en sistemas empresariales que necesitan portabilidad.<br>
+<strong>Qt (C++):</strong> framework C++ multiplataforma con widgets nativos por SO. Alto rendimiento y apariencia nativa.<br><br>
+<strong>Trade-off Electron:</strong> fácil de desarrollar (web tech) pero consume mucha memoria (cada app lleva su propio Chromium).
+<div class="ex"><strong>Criterio de elección:</strong> si el equipo ya sabe web y necesita escritorio rápido → Electron. Si el rendimiento es crítico → Qt o nativo. Si hay legado Java → JavaFX.</div>`},
+    ]
+  },
+  {
+    cls:'mob',icon:'📱',title:'Plataforma Móvil',
+    sub:'Aplicaciones para smartphones y tablets iOS y Android',
+    desc:'El desarrollo móvil es el de mayor crecimiento. La decisión clave es si desarrollar nativamente para cada plataforma o usar un framework multiplataforma.',
+    items:[
+      {dot:'#0d9488',name:'Desarrollo nativo móvil',tag:'Android · iOS',
+       body:`<strong>Android:</strong><br>
+• Lenguaje: <strong>Kotlin</strong> (oficial actual) o Java (legacy).<br>
+• IDE: Android Studio.<br>
+• Distribución: Google Play Store.<br>
+• SDK: Android SDK — acceso total a sensores, cámara, Bluetooth, GPS.<br><br>
+<strong>iOS:</strong><br>
+• Lenguaje: <strong>Swift</strong> (oficial actual) o Objective-C (legacy).<br>
+• IDE: Xcode (solo en macOS).<br>
+• Distribución: App Store (requiere cuenta de desarrollador Apple).<br><br>
+<strong>Ventaja nativa:</strong> mejor rendimiento, UX consistente con la plataforma, acceso completo al hardware, APIs más recientes del SO.
+<div class="tip"><strong>⚡ EGEL:</strong> El descriptor sobresaliente menciona explícitamente "implementar aplicaciones móviles". La distinción clave es: nativo = rendimiento y UX óptimos pero dos codebases. Multiplataforma = un codebase pero posibles compromisos.</div>`},
+      {dot:'#0d9488',name:'Desarrollo multiplataforma móvil',tag:'React Native · Flutter',
+       body:`Un solo codebase que genera apps para Android e iOS.<br><br>
+<strong>React Native (Meta):</strong> JavaScript/TypeScript. Los componentes React Native se compilan a widgets nativos reales. No es una WebView. La guía EGEL lo menciona explícitamente (O'Hanlon).<br>
+<strong>Flutter (Google):</strong> lenguaje Dart. Dibuja sus propios widgets en un canvas (no usa widgets nativos del SO). Rendimiento predecible y UI consistente en ambas plataformas.<br>
+<strong>Ionic:</strong> apps web empaquetadas como móvil (WebView). Menor rendimiento que las anteriores.<br><br>
+<strong>Criterio de elección:</strong> React Native si el equipo ya sabe React. Flutter si se quiere UI consistente cross-platform con buen rendimiento.
+<div class="ex"><strong>Cuándo NO usar multiplataforma:</strong> apps que requieren acceso a hardware muy específico o APIs recientes del SO que el framework aún no soporta.</div>`},
+    ]
+  },
+  {
+    cls:'emb',icon:'⚡',title:'Sistemas Embebidos',
+    sub:'Software que controla hardware con recursos limitados',
+    desc:'Los sistemas embebidos son aplicaciones de software integradas directamente en dispositivos de hardware con restricciones severas de memoria, procesamiento y energía.',
+    items:[
+      {dot:'#ea580c',name:'Características de los sistemas embebidos',tag:'Restricciones',
+       body:`Un sistema embebido es un sistema computacional diseñado para realizar una función específica dentro de un dispositivo mayor.<br><br>
+<strong>Restricciones típicas:</strong><br>
+• <strong>Memoria RAM:</strong> kilobytes a pocos megabytes (vs gigabytes en PC).<br>
+• <strong>Procesador:</strong> microcontroladores de 8/16/32 bits a baja frecuencia.<br>
+• <strong>Energía:</strong> baterías pequeñas o alimentación directa — el consumo importa.<br>
+• <strong>Tiempo real:</strong> muchos sistemas embebidos tienen restricciones de tiempo real (RTOS).<br>
+• <strong>Sin SO completo:</strong> algunos corren directamente sobre el hardware (bare-metal).<br><br>
+<strong>Ejemplos:</strong> microondas, lavadoras, sistemas de frenos ABS, marcapasos, Arduino, Raspberry Pi, ECUs de automóviles.
+<div class="tip"><strong>⚡ EGEL:</strong> El descriptor sobresaliente menciona "implementar aplicaciones embebidas". La restricción de recursos es la característica definitoria que diferencia los embebidos del software convencional.</div>`},
+      {dot:'#ea580c',name:'Lenguajes y herramientas para embebidos',tag:'C/C++ · RTOS',
+       body:`<strong>C:</strong> el lenguaje dominante en embebidos. Control total sobre la memoria (punteros, aritmética de direcciones), sin overhead de runtime. Acceso directo a registros de hardware.<br>
+<strong>C++:</strong> se usa en embebidos más potentes. Permite OOP pero requiere cuidado con memoria dinámica (malloc/new puede ser problemático en sistemas pequeños).<br>
+<strong>Assembly:</strong> para rutinas críticas de tiempo o acceso a instrucciones específicas del procesador.<br><br>
+<strong>RTOS (Real-Time Operating System):</strong> SO mínimo para embebidos que garantiza que las tareas se ejecuten dentro de plazos de tiempo definidos. Ejemplos: FreeRTOS, VxWorks, Zephyr.<br><br>
+<strong>Cross-compilation:</strong> el código se compila en una PC potente (host) para ejecutarse en el microcontrolador (target) con arquitectura diferente (ARM, AVR, PIC).
+<div class="ex"><strong>Por qué C en embebidos:</strong> código predecible, sin recolector de basura (GC pausaría el sistema en momentos críticos), tamaño del binario mínimo, acceso directo al hardware.</div>`},
+    ]
+  },
+  {
+    cls:'sel',icon:'🎯',title:'Selección de plataforma — criterios EGEL',
+    sub:'Elegir la plataforma correcta según las ventajas y desventajas',
+    desc:'El descriptor EGEL evalúa explícitamente la capacidad de "elegir herramientas considerando sus ventajas y desventajas para la implementación de software". Este nodo resume los criterios de decisión.',
+    items:[
+      {dot:'#db2777',name:'Criterios de selección',tag:'Marco de decisión',
+       body:`La elección de plataforma depende de múltiples factores:<br><br>
+<strong>1. Audiencia y dispositivos objetivo:</strong> ¿los usuarios usan PC, móvil, o ambos? ¿Qué SO predomina?<br>
+<strong>2. Acceso a hardware:</strong> ¿la app necesita sensores, cámara, Bluetooth, GPS, hardware específico?<br>
+<strong>3. Requisitos de rendimiento:</strong> ¿procesamiento intensivo (embebido/nativo) o lógica de negocio moderada (web/móvil)?<br>
+<strong>4. Distribución y actualización:</strong> web = actualización instantánea. Móvil nativo = proceso de aprobación. Escritorio = instaladores.<br>
+<strong>5. Disponibilidad offline:</strong> ¿funciona sin internet? Escritorio y móvil nativo sí. Web requiere PWA.<br>
+<strong>6. Costo y equipo:</strong> un equipo web puede hacer React Native. Dos equipos separados para iOS+Android nativo es más costoso.
+<div class="tip"><strong>⚡ EGEL:</strong> Las preguntas presentan un escenario y piden elegir la plataforma. El truco es identificar la restricción PRINCIPAL: rendimiento → nativo/C++. Multiplataforma rápida → web/React Native. Hardware crítico → embebido/C.</div>`},
+      {dot:'#db2777',name:'Comparativa C++ vs JavaScript vs PHP',tag:'Bibliografía EGEL',
+       body:`La guía EGEL cita Stackshare (C++ vs JavaScript vs PHP) y Burets (PHP vs JavaScript). Estos tres lenguajes representan paradigmas distintos:<br><br>
+<strong>C++:</strong> compilado, tipado estático, acceso directo a memoria. Máximo rendimiento. Para sistemas donde cada microsegundo cuenta: videojuegos, embebidos, motores gráficos, aplicaciones científicas.<br><br>
+<strong>JavaScript:</strong> interpretado/JIT, dinámico, asíncrono nativo. Para web (frontend obligatorio) y backend (Node.js). Ecosistema enorme (npm). Menor rendimiento que C++ pero desarrollo más rápido.<br><br>
+<strong>PHP:</strong> interpretado, dinámico, diseñado para web del lado del servidor. Fácil hosting, bajo costo. Ecosistema web maduro (WordPress, Laravel). Limitado a web — no aplica fuera de ese contexto.
+<div class="vs-grid">
+<div class="vs-box"><h4 style="color:#ea580c">C++</h4>Rendimiento máximo, embebidos, sistemas críticos, videojuegos</div>
+<div class="vs-box"><h4 style="color:#f59e0b">JavaScript</h4>Web frontend (obligatorio) + Node.js backend, React Native móvil</div>
+<div class="vs-box"><h4 style="color:#7c3aed">PHP</h4>Web backend tradicional, CMS, hosting compartido económico</div>
+</div>`},
+    ]
+  }
+];
+
+const COMPARA=[
+  {
+    id:'web-desk',label:'Web vs Escritorio',
+    cols:['Web','Escritorio'],
+    rows:[
+      ['Instalación','No requiere instalación en el cliente','Se instala en la máquina del usuario'],
+      ['Actualización','Inmediata — el servidor se actualiza','Requiere que el usuario descargue e instale'],
+      ['Acceso a hardware','Limitado (con permisos del navegador)','Completo — filesystem, GPU, periféricos'],
+      ['Rendimiento','Menor — capa del navegador + JS','Mayor — acceso directo al SO y hardware'],
+      ['Distribución','URL — alcance global sin barreras','Instaladores o tiendas de apps de escritorio'],
+      ['Offline','Limitado (PWA puede tener algo offline)','Funciona sin internet por diseño'],
+      ['Lenguajes principales','HTML/CSS/JS frontend, PHP/Node/Java backend','C++, C#, Java, Swift (según SO)'],
+    ]
+  },
+  {
+    id:'nativo-multi',label:'Móvil nativo vs multiplataforma',
+    cols:['Nativo (Android/iOS por separado)','Multiplataforma (React Native/Flutter)'],
+    rows:[
+      ['Codebases','Dos codebases separados (Kotlin + Swift)','Un solo codebase para ambas plataformas'],
+      ['Rendimiento','Óptimo — acceso directo a APIs del SO','Muy bueno (React Native/Flutter) o regular (Ionic)'],
+      ['UX','100% consistente con cada plataforma','Muy buena en React Native/Flutter, igual en Flutter'],
+      ['Acceso a hardware','Completo e inmediato con APIs más nuevas','Bueno — puede requerir módulos nativos adicionales'],
+      ['Costo de desarrollo','Alto — dos equipos o desarrolladores con dos skills','Menor — un equipo, un lenguaje'],
+      ['Frameworks','Android Studio (Kotlin), Xcode (Swift)','React Native (JS/TS), Flutter (Dart), Ionic (HTML/CSS/JS)'],
+    ]
+  },
+  {
+    id:'front-back',label:'Frontend vs Backend web',
+    cols:['Frontend','Backend'],
+    rows:[
+      ['Dónde corre','Navegador del usuario (cliente)','Servidor remoto'],
+      ['Lenguajes','HTML, CSS, JavaScript/TypeScript','Node.js, PHP, Java, Python, C#, Ruby'],
+      ['Frameworks','React, Angular, Vue','Express, Laravel, Spring, Django, Rails'],
+      ['Responsabilidad','UI, interactividad, experiencia del usuario','Lógica de negocio, BD, autenticación, APIs'],
+      ['Visibilidad','El usuario ve y puede inspeccionar el código','Código privado — solo el servidor lo ejecuta'],
+      ['Comunicación','Envía peticiones HTTP al backend','Recibe y responde peticiones con JSON/HTML'],
+    ]
+  },
+  {
+    id:'emb-convencional',label:'Embebido vs Software convencional',
+    cols:['Sistema embebido','Software convencional'],
+    rows:[
+      ['Recursos','KB/MB de RAM, MHz de CPU','GB de RAM, GHz de CPU multinúcleo'],
+      ['SO','Sin SO (bare-metal) o RTOS mínimo','Windows, macOS, Linux completo'],
+      ['Lenguaje dominante','C / C++ (control de memoria manual)','Java, Python, JS, C# (GC automático)'],
+      ['Propósito','Función específica y fija en hardware','Propósito general, múltiples funciones'],
+      ['Actualización','Difícil — puede requerir reprogramar físicamente','Fácil — descarga o auto-update'],
+      ['Ejemplo','ABS de un auto, marcapasos, microondas','Aplicación web, app móvil, juego de PC'],
+    ]
+  },
+  {
+    id:'cpp-js-php',label:'C++ vs JavaScript vs PHP',
+    cols:['C++','JavaScript','PHP'],
+    rows:[
+      ['Ejecución','Compilado a código nativo','Interpretado/JIT en navegador o Node.js','Interpretado en servidor web'],
+      ['Tipado','Estático fuerte','Dinámico débil','Dinámico débil'],
+      ['Gestión memoria','Manual (punteros, new/delete)','Automática (GC)','Automática (GC)'],
+      ['Rendimiento','Máximo','Bueno (V8 JIT)','Moderado'],
+      ['Plataformas','Escritorio, embebido, videojuegos','Web frontend (obligatorio), Node backend, React Native','Web backend únicamente'],
+      ['Fortaleza','Rendimiento crítico, hardware','Ecosistema web completo, React Native','Hosting económico, CMS, PHP legacy'],
+    ]
+  },
+  {
+    id:'criterios',label:'Criterios de selección por caso de uso',
+    cols:['Escenario','Plataforma recomendada','Justificación'],
+    rows:[
+      ['App usada en cualquier dispositivo sin instalar','Web (frontend + backend)','Sin instalación, multiplataforma por naturaleza'],
+      ['App que necesita cámara/GPS en iOS y Android','Móvil nativo o React Native','Acceso a hardware del dispositivo'],
+      ['Sistema de control de planta industrial en tiempo real','Embebido con C/RTOS','Restricciones de tiempo real y recursos limitados'],
+      ['Herramienta de diseño gráfico intensiva','Escritorio nativo o Qt','Acceso a GPU, rendimiento, sin latencia de red'],
+      ['Portal de e-commerce de alta disponibilidad','Web con Node.js o PHP/Laravel','Actualización sin reinstalación, acceso universal'],
+      ['Motor de videojuego multiplataforma','C++ con OpenGL/Vulkan','Rendimiento máximo, control de memoria, sin GC'],
+    ]
+  },
+];
+
+const FLASH=[
+  {cat:'Web',color:'#2563eb',bg:'rgba(37,99,235,.1)',emoji:'🌐',
+   q:'¿Cuáles son las ventajas principales de la plataforma web sobre el escritorio?',
+   a:'Sin instalación, actualización instantánea, multiplataforma por naturaleza, distribución por URL',
+   body:'Web: cualquier dispositivo con navegador puede acceder sin instalar nada. Actualizar el servidor actualiza a todos los usuarios al instante. Funciona en Windows, macOS, Linux, iOS y Android con el mismo código. El alcance es global sin barreras de distribución.',
+   key:'Web = sin instalación + actualización inmediata + multiplataforma'},
+  {cat:'Web',color:'#2563eb',bg:'rgba(37,99,235,.1)',emoji:'⚛️',
+   q:'¿Cuál es la diferencia entre React, Angular y Vue?',
+   a:'React = biblioteca de UI por componentes (Meta). Angular = framework completo con TypeScript (Google). Vue = framework progresivo, adoptable incrementalmente',
+   body:'React: biblioteca enfocada solo en la UI, ecosistema de terceros para el resto. Angular: framework completo con routing, inyección de dependencias, TypeScript obligatorio — curva de aprendizaje alta. Vue: progresivo, puedes adoptar solo lo que necesitas, más fácil de aprender.',
+   key:'React = solo UI. Angular = framework completo con TS. Vue = progresivo y flexible'},
+  {cat:'Móvil',color:'#0d9488',bg:'rgba(13,148,136,.1)',emoji:'📱',
+   q:'¿Cuándo elegir React Native sobre desarrollo nativo separado?',
+   a:'Cuando el equipo ya sabe React/JS, el presupuesto es limitado y no se necesitan APIs muy específicas del SO',
+   body:'React Native usa un solo codebase en JS/TypeScript para iOS y Android. Ideal cuando el equipo tiene experiencia web y quiere reducir el costo de dos equipos separados. La limitación: algunas APIs nativas muy recientes o específicas pueden no tener soporte inmediato.',
+   key:'React Native = un codebase + equipo web → iOS y Android'},
+  {cat:'Embebido',color:'#ea580c',bg:'rgba(234,88,12,.1)',emoji:'⚡',
+   q:'¿Por qué C es el lenguaje dominante en sistemas embebidos?',
+   a:'Control manual de memoria sin GC, código predecible en tiempo real, binarios mínimos, acceso directo a hardware',
+   body:'El GC (recolector de basura) puede pausar la ejecución en momentos impredecibles — inaceptable en sistemas de tiempo real. C permite calcular exactamente cuánta memoria usar. Los binarios son mínimos, cruciales cuando hay solo KB de flash. El acceso a registros de hardware es directo.',
+   key:'C en embebidos = sin GC + predecible + binario mínimo + acceso a hardware'},
+  {cat:'Selección',color:'#db2777',bg:'rgba(219,39,119,.1)',emoji:'🎯',
+   q:'¿Cuál es la diferencia clave entre PHP y Node.js como tecnologías backend web?',
+   a:'PHP = interpretado, diseñado solo para web, hosting compartido económico. Node.js = JS asíncrono, event-driven, ideal para APIs con muchas conexiones simultáneas',
+   body:'PHP fue diseñado específicamente para web y está bien soportado en hosting barato. Node.js usa JavaScript (el mismo lenguaje del frontend) y su modelo asíncrono no bloqueante lo hace muy eficiente para APIs que manejan muchas conexiones concurrentes. Node.js puede usarse para más que solo web.',
+   key:'PHP = web tradicional + hosting barato. Node.js = asíncrono + muchas conexiones + JS fullstack'},
+  {cat:'Escritorio',color:'#7c3aed',bg:'rgba(124,58,237,.1)',emoji:'🖥️',
+   q:'¿Qué es Electron y cuál es su principal trade-off?',
+   a:'Framework que empaqueta una app web (Chromium + Node.js) como escritorio. Trade-off: fácil desarrollo pero alto consumo de memoria',
+   body:'Electron permite a equipos web crear apps de escritorio reutilizando su código HTML/CSS/JS. VSCode, Slack y Discord usan Electron. El trade-off: cada app Electron incluye su propio Chromium (~150MB), lo que hace las apps pesadas en memoria comparado con apps nativas equivalentes.',
+   key:'Electron = web → escritorio. Fácil pero pesado en RAM'},
+  {cat:'Móvil',color:'#0d9488',bg:'rgba(13,148,136,.1)',emoji:'🦋',
+   q:'¿En qué se diferencia Flutter de React Native en su enfoque de renderizado?',
+   a:'React Native usa widgets nativos del SO. Flutter dibuja sus propios widgets en un canvas Skia/Impeller',
+   body:'React Native: los componentes JS se mapean a widgets nativos reales de Android/iOS — la UI se ve nativa de cada plataforma. Flutter: dibuja todos sus widgets con su propio motor gráfico (Skia/Impeller), sin depender de los widgets del SO. Resultado: UI idéntica en Android e iOS pero no "nativa" en apariencia.',
+   key:'React Native = widgets nativos. Flutter = dibuja todo propio = UI idéntica cross-platform'},
+  {cat:'Selección',color:'#db2777',bg:'rgba(219,39,119,.1)',emoji:'⚖️',
+   q:'¿Cuál es la principal limitación de la plataforma web para reemplazar completamente al escritorio?',
+   a:'Acceso limitado a hardware del dispositivo y rendimiento inferior para tareas computacionalmente intensivas',
+   body:'El navegador sandboxea el acceso al sistema por seguridad. Una app web no puede acceder al filesystem completo, leer USB arbitrarios, usar la GPU directamente para computación, o interactuar con hardware muy específico sin APIs del navegador. Para edición de video, CAD o juegos intensivos, el nativo sigue siendo superior.',
+   key:'Web = sandbox del navegador = acceso limitado a hardware y menor rendimiento intensivo'},
+  {cat:'Embebido',color:'#ea580c',bg:'rgba(234,88,12,.1)',emoji:'🔧',
+   q:'¿Qué es un RTOS y cuándo es necesario en sistemas embebidos?',
+   a:'Real-Time Operating System: SO mínimo que garantiza que las tareas se ejecuten dentro de plazos de tiempo definidos',
+   body:'Un RTOS es necesario cuando el sistema tiene múltiples tareas concurrentes con requisitos de tiempo real: la tarea de control del motor debe ejecutarse cada 10ms exactamente, la tarea de comunicación cada 50ms. Un RTOS como FreeRTOS garantiza estos plazos. Sin RTOS, el código "bare-metal" maneja todo manualmente.',
+   key:'RTOS = múltiples tareas + plazos de tiempo garantizados. FreeRTOS, VxWorks, Zephyr'},
+  {cat:'Web',color:'#2563eb',bg:'rgba(37,99,235,.1)',emoji:'🔌',
+   q:'¿Qué es una REST API y por qué es el estándar de comunicación entre frontend y backend?',
+   a:'Arquitectura que usa HTTP (GET/POST/PUT/DELETE) y JSON para comunicar cliente y servidor de forma stateless',
+   body:'REST (Representational State Transfer): cada petición HTTP es independiente (stateless), usa los verbos HTTP para indicar la operación (GET=leer, POST=crear, PUT=actualizar, DELETE=eliminar), y devuelve JSON. Es el estándar porque es simple, funciona con cualquier cliente (browser, móvil, otro servidor) y es independiente del lenguaje.',
+   key:'REST = HTTP + JSON + stateless. GET/POST/PUT/DELETE como operaciones CRUD'},
+  {cat:'Escritorio',color:'#7c3aed',bg:'rgba(124,58,237,.1)',emoji:'☕',
+   q:'¿Por qué Java/JavaFX es relevante para aplicaciones de escritorio multiplataforma empresariales?',
+   a:'La JVM disponible en todos los SO permite "write once, run anywhere" con un modelo de objetos maduro y ecosistema empresarial',
+   body:'Java compila a bytecode que la JVM ejecuta en cualquier SO. Para empresas con software legacy Java o equipos con experiencia Java, JavaFX o Swing permiten hacer apps de escritorio sin reescribir en tecnologías nativas. Menos usado para nuevos proyectos pero sigue siendo relevante en sistemas bancarios y corporativos.',
+   key:'Java escritorio = JVM multiplataforma + ecosistema empresarial maduro'},
+  {cat:'Selección',color:'#db2777',bg:'rgba(219,39,119,.1)',emoji:'🏎️',
+   q:'¿Por qué C++ es la elección para videojuegos y motores gráficos en lugar de JavaScript o Python?',
+   a:'Control manual de memoria sin GC, compilación a código nativo, acceso directo a GPU y APIs gráficas como OpenGL/Vulkan',
+   body:'Un videojuego AAA necesita renderizar 60-120 frames por segundo con física, IA y gráficos complejos. El GC de Java/Python/JS puede pausar en cualquier momento causando stutters. C++ no tiene GC, se compila a código máquina nativo, y puede llamar directamente a OpenGL/DirectX/Vulkan. El control total de la memoria es esencial.',
+   key:'C++ videojuegos = sin GC + código nativo + acceso directo a GPU'},
+];
+
+const QUESTIONS=[
+  {cat:'web',catL:'Plataforma Web',
+   q:'Una empresa de logística necesita un sistema de rastreo de paquetes. Los operadores de almacén usan Windows, los supervisores usan macOS, los clientes acceden desde iOS y Android. El sistema debe actualizarse frecuentemente con nuevas regulaciones aduanales.\n\n¿Qué plataforma justifica técnicamente este escenario?',
+   opts:['Escritorio nativo en C++ para el máximo rendimiento en todas las plataformas','Aplicación móvil nativa para iOS y Android con backend compartido','Sistema embebido en C para garantizar operación sin dependencia de red','Aplicación web — multiplataforma por naturaleza y actualización centralizada'],
+   ans:3,
+   exp:'Web es la elección correcta: multiplataforma sin instalación (Windows, macOS, iOS, Android con cualquier navegador), actualización centralizada en el servidor afecta a todos los usuarios instantáneamente — crítico cuando las regulaciones cambian. No requiere distribución de instaladores ni aprobación de tiendas.',
+   trap:'C++ nativo requeriría versiones separadas por SO y un proceso de actualización complejo. El requisito de actualización frecuente y múltiples plataformas es exactamente el caso de uso más fuerte para web.'},
+
+  {cat:'mob',catL:'Plataforma Móvil',
+   q:'Un startup tiene un equipo de 3 desarrolladores con experiencia en React. Necesita lanzar en 6 meses una app disponible en iOS y Android que use cámara, GPS y notificaciones push. El presupuesto es limitado.\n\n¿Qué estrategia de desarrollo móvil es más adecuada?',
+   opts:['Nativo separado (Kotlin + Swift) para rendimiento óptimo en cada plataforma','Flutter con Dart para UI idéntica sin depender del conocimiento de React previo','React Native para aprovechar el conocimiento React del equipo con un codebase','Ionic (WebView) para reutilizar el HTML/CSS/JS del equipo directamente'],
+   ans:2,
+   exp:'React Native es la elección óptima: el equipo ya conoce React (mismo paradigma de componentes, mismo lenguaje JS/TS), un solo codebase para iOS y Android, soporta cámara/GPS/notificaciones push nativamente, y reduce el costo de desarrollo vs dos equipos nativos. El plazo de 6 meses y presupuesto limitado refuerzan la decisión.',
+   trap:'Ionic usa WebView y tiene peor rendimiento para acceso a hardware nativo. Flutter requiere aprender Dart desde cero — ineficiente cuando el equipo ya sabe React. Nativo separado duplicaría el costo y tiempo con solo 3 desarrolladores.'},
+
+  {cat:'emb',catL:'Sistemas Embebidos',
+   q:'Un fabricante diseña el sistema de control de frenado ABS de un automóvil. El microcontrolador tiene 64KB de RAM y 256KB de flash. El sistema debe responder en menos de 2ms a las señales de los sensores de velocidad.\n\n¿Qué característica de los sistemas embebidos determina la elección tecnológica en este escenario?',
+   opts:['La restricción de plataforma — solo compiladores ARM están disponibles para el hardware','La restricción de tiempo real — 2ms exige un RTOS y lenguaje sin GC como C','La restricción de distribución — los sistemas embebidos no usan tiendas de apps','La restricción de interfaz — sin pantalla se requiere programación bare-metal exclusivamente'],
+   ans:1,
+   exp:'La restricción de tiempo real es la determinante: 2ms de respuesta máxima exige un sistema predecible. C sin GC garantiza tiempos de ejecución predecibles (no hay pausa de GC). Un RTOS gestiona las tareas con plazos garantizados. Los 64KB de RAM hacen impractical cualquier runtime pesado como JVM o V8.',
+   trap:'La falta de pantalla no determina el lenguaje — hay sistemas embebidos sin pantalla que usan Python (Raspberry Pi). La restricción crítica es el tiempo real: el ABS debe responder en exactamente el tiempo requerido, lo cual es incompatible con lenguajes de GC.'},
+
+  {cat:'sel',catL:'Selección de plataforma',
+   q:'Un equipo evalúa PHP vs Node.js para el backend de una plataforma de chat en tiempo real con 50,000 usuarios concurrentes. Los mensajes deben entregarse en menos de 100ms.\n\n¿Cuál es la justificación técnica para elegir Node.js sobre PHP?',
+   opts:['Node.js es asíncrono no bloqueante — maneja miles de conexiones con un solo hilo','PHP no soporta conexiones WebSocket necesarias para chat en tiempo real','Node.js tiene tipado estático que previene errores en producción a escala','PHP es solo para rendering de HTML y no puede procesar JSON de APIs'],
+   ans:0,
+   exp:'Node.js usa un modelo event-driven no bloqueante: un solo hilo gestiona miles de conexiones concurrentes sin bloquear mientras espera I/O. Para chat en tiempo real con 50,000 usuarios, esto es crítico. PHP tradicional crea un proceso/hilo por petición — escalar a 50,000 conexiones simultáneas requeriría recursos prohibitivos.',
+   trap:'PHP sí soporta WebSockets (con extensiones como Ratchet) y sí puede procesar JSON. El argumento técnico correcto es el modelo de concurrencia: event loop de Node.js vs proceso-por-petición de PHP. No es una limitación de características sino de modelo de ejecución.'},
+
+  {cat:'web',catL:'Plataforma Web',
+   q:'La bibliografía de la guía EGEL menciona TypeScript explícitamente (O\'Hanlon: Angular, React y Vue con TypeScript). Un equipo de 15 desarrolladores construye una SPA compleja.\n\n¿Qué ventaja técnica justifica usar TypeScript sobre JavaScript puro para este proyecto?',
+   opts:['TypeScript compila a bytecode más eficiente que el JavaScript interpretado','TypeScript agrega tipado estático que detecta errores en tiempo de compilación','TypeScript es el único lenguaje compatible con Angular a diferencia de React','TypeScript elimina la necesidad de pruebas unitarias al verificar tipos automáticamente'],
+   ans:1,
+   exp:'TypeScript agrega tipado estático a JavaScript: el compilador tsc detecta errores de tipo antes de ejecutar. En un equipo de 15 personas, esto previene bugs comunes como pasar un string donde se espera un número, facilita el refactoring seguro y mejora el autocompletado del IDE. Los errores se detectan en desarrollo, no en producción.',
+   trap:'TypeScript se transpila a JavaScript — no produce bytecode más eficiente. React soporta TypeScript perfectamente (y es muy común). TypeScript no elimina las pruebas unitarias — los tipos verifican estructura, no comportamiento lógico.'},
+
+  {cat:'desk',catL:'Escritorio',
+   q:'Un equipo de desarrollo web (React, Node.js) necesita crear una herramienta de escritorio para edición de archivos de configuración. La herramienta debe funcionar en Windows, macOS y Linux. El rendimiento no es crítico y el equipo tiene un plazo de 3 semanas.\n\n¿Qué framework de escritorio es más adecuado y por qué?',
+   opts:['Qt con C++ para rendimiento nativo en las tres plataformas simultáneamente','JavaFX para aprovechar la JVM multiplataforma sin aprender nuevas tecnologías','WinForms en C# por ser el framework de escritorio más estándar disponible','Electron para reutilizar el conocimiento React/Node.js del equipo en escritorio'],
+   ans:3,
+   exp:'Electron es la elección: el equipo ya sabe React y Node.js (exactamente las tecnologías de Electron), funciona en Windows/macOS/Linux, y el plazo de 3 semanas es muy corto. El rendimiento no es crítico para edición de archivos de texto, lo que elimina el principal trade-off de Electron (consumo de memoria).',
+   trap:'Qt requiere C++ — el equipo tendría que aprender desde cero. JavaFX requiere Java. WinForms es solo Windows. El criterio determinante es el conocimiento previo del equipo y el plazo, no solo el rendimiento.'},
+
+  {cat:'mob',catL:'Plataforma Móvil',
+   q:'Una empresa desarrolla una app de pagos móviles. El equipo de seguridad exige usar la API de biometría más reciente de iOS (Face ID, última versión) y el hardware TEE (Trusted Execution Environment) de los chips Apple para el almacenamiento de credenciales.\n\n¿Qué tipo de desarrollo móvil es necesario y por qué?',
+   opts:['React Native con módulos nativos para acceder a las APIs de biometría','Flutter porque su motor propio garantiza acceso uniforme a TEE en iOS','Desarrollo nativo iOS en Swift para acceso inmediato a las últimas APIs del SO','Ionic PWA porque los estándares web incluyen la API de WebAuthn para biometría'],
+   ans:2,
+   exp:'Desarrollo nativo iOS en Swift: las APIs más recientes del SO (especialmente las de seguridad y hardware como TEE) están disponibles inmediatamente en nativo. Los frameworks multiplataforma dependen de que sus maintainers agreguen soporte, lo que puede tomar meses. Para requisitos de seguridad críticos que usan hardware específico del chip Apple, el nativo es la única opción confiable.',
+   trap:'React Native puede acceder a APIs nativas via módulos, pero el soporte de APIs nuevas puede no estar disponible de inmediato. Flutter tiene su propio motor y accede al TEE a través de la plataforma — también con posible lag. Para seguridad crítica con las APIs MÁS RECIENTES, nativo es el único garantizado.'},
+
+  {cat:'sel',catL:'Selección de plataforma',
+   q:'La guía EGEL cita explícitamente la comparativa C++ vs JavaScript vs PHP. Un equipo evalúa tecnologías para un motor de física para un videojuego AAA que debe renderizar a 120fps con simulación de partículas.\n\n¿Cuál es la razón técnica fundamental para descartar JavaScript y PHP en este caso?',
+   opts:['JavaScript y PHP no tienen acceso a las APIs gráficas de OpenGL ni DirectX','JavaScript y PHP son lenguajes interpretados sin soporte para programación paralela','El GC de JS y PHP introduce pausas impredecibles incompatibles con 120fps consistentes','JavaScript y PHP no pueden compilarse a código nativo para el hardware del videojuego'],
+   ans:2,
+   exp:'El GC (Garbage Collector) es el problema fundamental: pausa la ejecución para reclamar memoria en momentos impredecibles. A 120fps, cada frame tiene ~8ms de presupuesto. Una pausa de GC de 20-50ms (común en JS/Java) causaría stutters visibles. C++ sin GC, con control manual de memoria, garantiza tiempos de frame consistentes.',
+   trap:'WebGL (JavaScript) y WebGPU sí permiten programación gráfica en el navegador — JS tiene acceso a APIs gráficas. Node.js tiene workers para paralelismo. El problema real es el GC, no la falta de acceso a gráficos o paralelismo.'},
+
+  {cat:'emb',catL:'Sistemas Embebidos',
+   q:'Un ingeniero desarrolla firmware para un sensor IoT de temperatura que se comunica por Bluetooth Low Energy. El microcontrolador tiene 32KB de RAM y una batería que debe durar 2 años. El código se compila en una laptop x86 para ejecutarse en un chip ARM Cortex-M0.\n\n¿Qué dos características de desarrollo embebido describe este escenario?',
+   opts:['Programación bare-metal y uso de RTOS para múltiples tareas concurrentes','Compilación nativa y restricción de tiempo real para respuesta en milisegundos','Cross-compilation y restricción de energía como criterio de diseño crítico','Virtualización de hardware y uso de contenedores Docker para el despliegue'],
+   ans:2,
+   exp:'Cross-compilation: el código se compila en la laptop x86 (host) para ejecutarse en ARM Cortex-M0 (target) — arquitecturas diferentes. Restricción de energía: batería de 2 años con sensor IoT implica que cada instrucción debe minimizar el consumo — esto determina ciclos de sleep, frecuencia de transmisión BLE y el lenguaje (C para máxima eficiencia energética).',
+   trap:'Docker y virtualización son conceptos de software convencional — incompatibles con 32KB de RAM. El RTOS podría usarse pero no es lo que describe el escenario. La cross-compilation (x86 → ARM) y la energía son los dos conceptos explícitos del enunciado.'},
+
+  {cat:'web',catL:'Plataforma Web',
+   q:'Un equipo debate si usar Angular o React para una aplicación empresarial grande. El proyecto tiene 20 desarrolladores, necesita routing complejo, formularios reactivos, inyección de dependencias y un estándar de código uniforme en todo el equipo.\n\n¿Qué característica de Angular justifica su elección sobre React en este escenario?',
+   opts:['Angular tiene mejor rendimiento en renderizado que React para interfaces complejas','Angular es un framework completo con convenciones estrictas que unifican equipos grandes','React tiene Virtual DOM y Angular no, haciendo React más eficiente para este caso','Angular usa TypeScript por defecto mientras React solo soporta JavaScript estándar'],
+   ans:1,
+   exp:'Angular es un framework completo y opinionado: incluye routing (Angular Router), formularios reactivos (Reactive Forms), inyección de dependencias, estructura de módulos y TypeScript obligatorio. Estas convenciones garantizan que 20 desarrolladores sigan el mismo patrón. React es una biblioteca que requiere elegir y configurar cada pieza del ecosistema.',
+   trap:'React también funciona con TypeScript perfectamente. Ambos usan Virtual DOM (Angular tiene change detection similar). El argumento correcto es la arquitectura opinionada de Angular que impone uniformidad — ideal para equipos grandes que necesitan consistencia.'},
+
+  {cat:'sel',catL:'Selección de plataforma',
+   q:'Una empresa tiene un sistema de gestión de inventario en PHP/Laravel con 8 años de antigüedad. Los usuarios piden acceso móvil. El equipo PHP actual no tiene experiencia en Swift, Kotlin ni JavaScript.\n\n¿Cuál es la estrategia técnica más pragmática?',
+   opts:['Reescribir completamente en React Native aprovechando el ecosistema moderno','Crear una REST API en Laravel y desarrollar apps móviles nativas separadas','Exponer el backend PHP como REST API y desarrollar frontend móvil con React Native','Convertir el sistema PHP en una PWA accesible desde el navegador del móvil'],
+   ans:3,
+   exp:'PWA (Progressive Web App) es la opción más pragmática: el equipo PHP no necesita aprender nuevas tecnologías nativas, el sistema existente solo necesita ser responsive y agregar un manifest y service worker para funcionar como PWA en móvil. El usuario accede desde el navegador del teléfono con experiencia casi nativa. Mínimo costo de transición.',
+   trap:'React Native requeriría que el equipo PHP aprenda JS/React desde cero. Apps nativas separadas requieren Kotlin y Swift que el equipo no conoce. La reescritura completa es el escenario más costoso y riesgoso. PWA reutiliza el sistema existente con cambios mínimos.'},
+
+  {cat:'desk',catL:'Escritorio',
+   q:'Un desarrollador analiza por qué VSCode (Electron) consume 400MB de RAM con tres archivos abiertos mientras un editor nativo equivalente consume 40MB.\n\n¿Cuál es la causa técnica de esta diferencia?',
+   opts:['Cada instancia de Electron incluye un proceso Chromium completo y el runtime Node.js','VSCode usa JavaScript que requiere más memoria que C++ para las mismas operaciones','VSCode es de código abierto y no está optimizado como las apps nativas comerciales','Electron usa el DOM del navegador que almacena en memoria todos los elementos UI'],
+   ans:0,
+   exp:'Cada aplicación Electron empaqueta su propio Chromium (el motor del navegador Chrome) y Node.js. Chromium solo ya usa ~150-200MB al arrancar. Esto es independiente de lo que haga la app. Una app nativa equivalente usa las APIs del SO directamente sin cargar un navegador completo. Es el trade-off fundamental de Electron: facilidad de desarrollo a cambio de huella de memoria.',
+   trap:'El DOM en sí no es la razón principal — el DOM es liviano. El problema es cargar Chromium COMPLETO, no solo el DOM. Una app web en un navegador ya existente no tiene este overhead porque el navegador ya está cargado.'},
+
+  {cat:'mob',catL:'Plataforma Móvil',
+   q:'Un equipo compara Flutter y React Native para una app de finanzas que necesita UI idéntica en iOS y Android por requisitos de compliance legal, y que debe verse exactamente igual en capturas de pantalla de ambas plataformas.\n\n¿Cuál es la ventaja técnica de Flutter para este requisito específico?',
+   opts:['Flutter usa Dart que compila a código nativo más eficiente que el JS de React Native','Flutter tiene más componentes UI prediseñados que React Native disponibles por defecto','Flutter dibuja sus propios widgets con Skia garantizando UI pixel-perfect idéntica en ambas plataformas','Flutter tiene mejor soporte oficial de Google que React Native de Meta para apps financieras'],
+   ans:2,
+   exp:'Flutter dibuja todos sus widgets con su propio motor gráfico (Skia/Impeller), sin depender de los widgets nativos de cada plataforma. Esto garantiza que la UI sea pixel-perfect idéntica en iOS y Android. React Native mapea a widgets nativos que tienen diferencias sutiles de renderizado entre plataformas — el botón nativo de iOS se ve diferente al de Android.',
+   trap:'El soporte de Google vs Meta no es un criterio técnico de rendimiento. React Native también compila a código nativo (el JS es el puente, los componentes son nativos). La distinción clave es el motor de renderizado: Flutter = propio (idéntico). React Native = nativo de cada SO (ligeramente diferente).'},
+];
+
+const nodeState={},childState={};
+let activeCompara=0,flashItems=[...FLASH],flashIdx=0,flashFlipped=false,flashFilter='all';
+let qIdx=0,qAnswers=Array(QUESTIONS.length).fill(null),qLocked=Array(QUESTIONS.length).fill(false),quizDone=false;
+
+function showPage(id){
+  ['mapa','compara','flash','quiz'].forEach(p=>document.getElementById('page-'+p).classList.toggle('hidden',p!==id));
+  document.querySelectorAll('.ntab').forEach((t,i)=>t.classList.toggle('active',['mapa','compara','flash','quiz'][i]===id));
+  if(id==='compara')renderCompara();if(id==='flash')renderFlash();if(id==='quiz')renderQuiz();if(id==='mapa')renderMapa();
+  window.scrollTo(0,0);
+}
+function renderMapa(){
+  const pg=document.getElementById('page-mapa');
+  const conn=`<div class="d-conn"><div class="d-conn-line"></div><div class="d-conn-txt">▼</div><div class="d-conn-line"></div></div>`;
+  pg.innerHTML=MAPA.map((node,ni)=>{
+    const open=nodeState[ni]?'open':'';
+    const children=node.items.map((item,ci)=>{
+      const cop=childState[`${ni}-${ci}`]?'open':'';
+      return `<div class="child ${cop}" onclick="toggleChild(${ni},${ci})"><div class="child-head"><div class="child-dot" style="background:${item.dot}"></div><span class="child-name">${item.name}</span><span class="child-tag">${item.tag}</span><span class="child-arrow">▶</span></div><div class="child-body">${item.body}</div></div>`;
+    }).join('');
+    return `<div class="node ${node.cls} ${open}"><div class="node-head" onclick="toggleNode(${ni})"><span class="node-icon">${node.icon}</span><div><div class="node-title">${node.title}</div><div class="node-sub">${node.sub}</div></div><span class="node-arrow">▶</span></div><div class="node-body"><p style="font-size:13px;color:var(--text2);margin-bottom:10px">${node.desc}</p>${children}</div></div>`;
+  }).join(conn);
+}
+function toggleNode(ni){nodeState[ni]=!nodeState[ni];renderMapa();}
+function toggleChild(ni,ci){const k=`${ni}-${ci}`;childState[k]=!childState[k];renderMapa();}
+function renderCompara(){
+  const pg=document.getElementById('page-compara');
+  const c=COMPARA[activeCompara];
+  const tabs=COMPARA.map((cc,i)=>`<button class="ctab ${i===activeCompara?'active':''}" onclick="setCompara(${i})">${cc.label}</button>`).join('');
+  const ths=c.cols.map(h=>`<th>${h}</th>`).join('');
+  const rows=c.rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+  pg.innerHTML=`<div class="comp-tabs">${tabs}</div><div class="comp-wrap"><table><thead><tr><th></th>${ths}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function setCompara(i){activeCompara=i;renderCompara();}
+function getFlashItems(){return flashFilter==='all'?FLASH:FLASH.filter(f=>f.cat===flashFilter);}
+function renderFlash(){
+  const pg=document.getElementById('page-flash');
+  flashItems=getFlashItems();if(flashIdx>=flashItems.length)flashIdx=0;
+  const item=flashItems[flashIdx];
+  const cats=[...new Set(FLASH.map(f=>f.cat))];
+  const filterBtns=['all',...cats].map(c=>`<button class="ff-btn ${flashFilter===c?'active':''}" onclick="setFlashFilter('${c}')">${c==='all'?'Todas':c}</button>`).join('');
+  const dots=flashItems.map((_,i)=>`<div class="fp-dot ${i<flashIdx?'done':i===flashIdx?'cur':''}"></div>`).join('');
+  const inner=flashFlipped?`<div class="flash-ans"><div class="ans-title">${item.a}</div><div class="ans-body">${item.body}</div><div class="ans-key">🔑 ${item.key}</div></div>`:`<div><div class="flash-emoji">${item.emoji}</div><div class="flash-q">${item.q}</div></div>`;
+  pg.innerHTML=`<div class="flash-filter">${filterBtns}</div><div class="flash-wrap"><div class="flash-progress">${dots}</div><span class="flash-cat" style="background:${item.bg};color:${item.color}">${item.cat}</span><div class="flash-card" onclick="flipFlash()">${inner}</div><div class="flash-nav"><button class="btn btn-ghost" ${flashIdx===0?'disabled':''} onclick="moveFlash(-1)">←</button><span class="flash-ctr">${flashIdx+1} / ${flashItems.length}</span><button class="btn btn-primary" onclick="moveFlash(1)">${flashIdx===flashItems.length-1?'Reiniciar':'Siguiente →'}</button></div></div>`;
+}
+function flipFlash(){flashFlipped=!flashFlipped;renderFlash();}
+function moveFlash(d){flashFlipped=false;flashIdx=(flashIdx+d+flashItems.length)%flashItems.length;renderFlash();}
+function setFlashFilter(cat){flashFilter=cat;flashIdx=0;flashFlipped=false;renderFlash();}
+function renderQuiz(){
+  const pg=document.getElementById('page-quiz');
+  if(quizDone){pg.innerHTML=renderResults();return;}
+  const q=QUESTIONS[qIdx];
+  const prog=Math.round(qIdx/QUESTIONS.length*100);
+  const letters=['A','B','C','D'];
+  const qHtml=`<div class="qtxt">${q.q}</div>`;
+  const opts=q.opts.map((o,i)=>{
+    let cls='opt';
+    if(qLocked[qIdx]){cls+=' locked';if(i===q.ans)cls+=' correct';else if(i===qAnswers[qIdx]&&i!==q.ans)cls+=' wrong';else cls+=' dimmed';}
+    return `<button class="${cls}" onclick="qAnswer(${i})"><span class="letter">${letters[i]}</span><span>${o}</span></button>`;
+  }).join('');
+  const fb=qLocked[qIdx]?`<div class="fb ${qAnswers[qIdx]===q.ans?'ok':'no'}"><div class="fb-tag">${qAnswers[qIdx]===q.ans?'✓ CORRECTO':'✗ INCORRECTO'}</div><div class="fb-text">${q.exp}</div><div class="fb-trap"><div class="trap-tag">⚠ TRAMPA</div><p>${q.trap}</p></div></div>`:'';
+  const dots=QUESTIONS.map((_,i)=>{
+    const a=qAnswers[i];const ic=a===QUESTIONS[i].ans;const iw=a!==null&&!ic;
+    const bg=i===qIdx?'var(--teal)':ic?'var(--green)':iw?'var(--red)':'var(--card2)';
+    const bd=i===qIdx?'var(--teal)':ic?'var(--green2)':iw?'var(--red2)':'var(--border)';
+    const col=(i===qIdx||a!==null)?'#fff':'var(--text2)';
+    return `<button class="qdot" onclick="goQ(${i})" style="background:${bg};border-color:${bd};color:${col}">${i+1}</button>`;
+  }).join('');
+  pg.innerHTML=`<div class="pbar"><div class="label">${qIdx+1}/${QUESTIONS.length}</div><div class="track"><div class="fill" style="width:${prog}%"></div></div><div class="label">${prog}%</div></div><div class="qcard"><div class="qnum">PREGUNTA ${qIdx+1}</div><span class="qtag ${q.cat}">${q.catL}</span>${qHtml}<div class="opts">${opts}</div>${fb}${qLocked[qIdx]?`<div class="nav">${qIdx>0?`<button class="btn btn-ghost" onclick="goQ(${qIdx-1})">← Anterior</button>`:''} ${qIdx<QUESTIONS.length-1?`<button class="btn btn-primary" onclick="goQ(${qIdx+1})">Siguiente →</button>`:`<button class="btn btn-primary" onclick="finishQuiz()">Ver resultados</button>`}</div>`:''}<div class="qdots">${dots}</div></div>`;
+}
+function qAnswer(i){if(qLocked[qIdx])return;qAnswers[qIdx]=i;qLocked[qIdx]=true;renderQuiz();}
+function goQ(i){qIdx=i;renderQuiz();window.scrollTo(0,0);}
+function finishQuiz(){quizDone=true;renderQuiz();}
+function renderResults(){
+  const total=QUESTIONS.length,correct=qAnswers.filter((a,i)=>a===QUESTIONS[i].ans).length,pct=Math.round(correct/total*100);
+  const cls=pct>=80?'score-ok':pct>=60?'score-mid':'score-bad';
+  const cats=[{id:'web',label:'Plataforma Web',color:'#2563eb'},{id:'desk',label:'Escritorio',color:'#7c3aed'},{id:'mob',label:'Móvil',color:'#0d9488'},{id:'emb',label:'Embebido',color:'#ea580c'},{id:'sel',label:'Selección de plataforma',color:'#db2777'}];
+  const catRows=cats.map(cat=>{
+    const qs=QUESTIONS.filter(q=>q.cat===cat.id);if(!qs.length)return'';
+    const c=qs.filter(q=>{const idx=QUESTIONS.indexOf(q);return qAnswers[idx]===q.ans;}).length;
+    const p=Math.round(c/qs.length*100);
+    return `<div class="cat-row"><span class="cat-name">${cat.label}</span><div class="cat-track"><div class="cat-fill" style="width:${p}%;background:${cat.color}"></div></div><span class="cat-val">${c}/${qs.length}</span></div>`;
+  }).join('');
+  return `<div class="results"><h2>Resultado final</h2><div class="score-big ${cls}">${correct}/${total}</div><div style="font-size:14px;color:var(--text2);margin-bottom:16px">${pct}% · Plataformas de Desarrollo</div><div class="cat-scores">${catRows}</div><div class="nav" style="margin-top:20px"><button class="btn btn-primary" onclick="resetQuiz()">🔄 Reintentar</button><button class="btn btn-ghost" onclick="showPage('mapa')">🗺️ Ver mapa</button><button class="btn btn-ghost" onclick="showPage('flash')">🃏 Flashcards</button></div></div>`;
+}
+function resetQuiz(){qIdx=0;qAnswers=Array(QUESTIONS.length).fill(null);qLocked=Array(QUESTIONS.length).fill(false);quizDone=false;renderQuiz();}
+function toggleTheme(){
+  const dark=document.body.classList.toggle('dark');
+  document.getElementById('theme-btn').textContent=dark?'☀️':'🌙';
+  localStorage.setItem('theme',dark?'dark':'light');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');document.getElementById('theme-btn').textContent='☀️';}
+  renderMapa();
+});
+</script>
+</body>
+</html>
